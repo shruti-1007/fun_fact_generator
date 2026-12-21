@@ -1,0 +1,89 @@
+from .connection import get_connection
+
+def create_table():
+    con = get_connection()
+    cur = con.cursor()
+
+    # We'll execute schema.sql here.
+    with open("src/fun_facts/database/schema.sql", "r") as file:
+        schema = file.read()
+
+    cur.executescript(schema)
+
+    con.commit()
+    con.close()
+
+def add_community(name):
+    con = get_connection()
+    cur = con.cursor()
+
+    cur.execute(
+        "INSERT INTO communities (name) VALUES (?)",
+        (name,)
+    )
+
+    con.commit()
+    con.close()
+
+def add_category(name):
+    con = get_connection()
+    cur = con.cursor()
+    
+    cur.execute(
+            "INSERT INTO categories (name) VALUES (?)",
+            (name,)
+        )
+    
+    con.commit()
+    con.close()
+
+def add_fact(fact, scope, image=None, source=None):
+    con = get_connection()
+    cur = con.cursor()
+        
+    cur.execute(
+                """INSERT INTO facts (fact, scope, image, source)
+VALUES (?, ?, ?, ?) """,
+(fact, scope, image, source)
+            )
+    fact_id = cur.lastrowid
+    con.commit()
+    con.close()
+    return fact_id
+
+def assign_community(fact_id, community_name):
+    con = get_connection()
+    cur = con.cursor()
+    cur.execute("""
+    SELECT id FROM communities WHERE name = ?
+    """, (community_name,))
+    result = cur.fetchone()
+    if result is None:
+        con.close()
+        raise ValueError(f"Community '{community_name}' not found")
+    community_id = result[0]
+
+    cur.execute("""
+    INSERT INTO fact_communities (fact_id, community_id)
+VALUES (?, ?);""",
+(fact_id, community_id))
+    con.commit()
+    con.close()
+
+def assign_category(fact_id, category_name):
+    con = get_connection()
+    cur = con.cursor()
+    cur.execute("""
+        SELECT id FROM categories WHERE name = ?
+        """, (category_name,))
+    result = cur.fetchone()
+    if result is None:
+        con.close()
+        raise ValueError(f"Community '{category_name}' not found")
+    category_id = result[0]
+    cur.execute("""
+    INSERT INTO fact_categories (fact_id, category_id)
+VALUES (?, ?);""",
+(fact_id, category_id))
+    con.commit()
+    con.close()
