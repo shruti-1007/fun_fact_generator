@@ -1,0 +1,28 @@
+fun-fact-generator/
+│
+├── src/
+│   └── fun_facts/
+│       ├── __init__.py
+│       ├── main.py
+│       │
+│       ├── core/
+│       │   ├── __init__.py
+│       │   ├── facts.py
+│       │   ├── communities.py
+│       │   └── favorites.py
+│       │
+│       ├── cli/
+│       │   ├── __init__.py
+│       │   └── interface.py
+│       │
+│       └── api/
+│           └── ...
+│
+├── tests/
+│
+├── data/
+│
+├── README.md
+├── LEARNING.md
+├── requirements.txt
+└── .gitignore
