@@ -118,3 +118,13 @@ def get_random_fact(community_name):
         return None
 
     return result[0]
+
+def get_all_communities():
+    con = get_connection()
+    cur = con.cursor()
+    cur.execute("""
+    SELECT name FROM communities
+    """)
+    result=cur.fetchall()
+    con.close()
+    return [row[0] for row in result]

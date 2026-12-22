@@ -1,29 +1,32 @@
-from .database.operations import get_random_fact
 
-communities = ["Newar", "Tamang", "Tharu", "Rai", "random"]
+from .database.operations import get_random_fact, get_all_communities
 
 
 def get_community():
-    community_idx = 100
+    communities = get_all_communities()
+    options = communities + ["Random"]
 
-    while community_idx > len(communities) or community_idx < 1:
+    while True:
+        print("\nChoose a community:")
+
+        for idx, community in enumerate(options, start=1):
+            print(f"{idx}. {community}")
+
         try:
-            community_idx = int(input(
-                "Choose a community:"
-                "\n1. Newar"
-                "\n2. Tamang"
-                "\n3. Tharu"
-                "\n4. Rai"
-                "\n5. Random\n"
-            ))
+            community_idx = int(input("Enter your choice: "))
 
-            if community_idx > len(communities) or community_idx < 1:
-                print("Please choose a number between 1 and 5.")
+            if 1 <= community_idx <= len(options):
+                selected = options[community_idx - 1]
+
+                if selected == "Random":
+                    return "random"
+
+                return selected
+
+            print(f"Please choose a number between 1 and {len(options)}.")
 
         except ValueError:
             print("Invalid input. Please enter a number.")
-
-    return communities[community_idx - 1]
 
 
 def get_fact():
