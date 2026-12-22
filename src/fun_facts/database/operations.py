@@ -128,3 +128,38 @@ def get_all_communities():
     result=cur.fetchall()
     con.close()
     return [row[0] for row in result]
+
+def get_all_categories():
+    con = get_connection()
+    cur = con.cursor()
+
+    cur.execute("SELECT name FROM categories")
+    result = cur.fetchall()
+
+    con.close()
+
+    return [row[0] for row in result]
+
+def get_random_fact_by_category(category_name):
+    con = get_connection()
+    cur = con.cursor()
+    cur.execute("""
+        SELECT facts.fact
+        FROM facts
+        JOIN fact_categories
+            ON facts.id = fact_categories.fact_id
+        JOIN categories
+            ON fact_categories.category_id = categories.id
+        WHERE categories.name = ?
+        ORDER BY RANDOM()
+        LIMIT 1;
+    """, (category_name,))
+    result = cur.fetchone()
+
+    con.close()
+
+    if result is None:
+        return None
+
+    return result[0]
+

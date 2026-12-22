@@ -1,5 +1,26 @@
+
+# Python cache
 __pycache__/
 *.py[cod]
-.venv/
+*$py.class
+
+# Virtual environments
 venv/
+.venv/
+env/
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
 .env
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

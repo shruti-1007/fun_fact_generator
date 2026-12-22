@@ -1,28 +1,27 @@
-CREATE TABLE facts (
+CREATE TABLE IF NOT EXISTS facts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     fact TEXT NOT NULL,
     scope TEXT NOT NULL,
     image TEXT,
     source TEXT
 );
-
-CREATE TABLE communities (
+CREATE TABLE IF NOT EXISTS communities (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-);
-CREATE TABLE categories (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
+    name TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE fact_communities (
+CREATE TABLE IF NOT EXISTS categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS fact_communities (
     fact_id INTEGER,
     community_id INTEGER,
     PRIMARY KEY (fact_id, community_id),
     FOREIGN KEY (fact_id) REFERENCES facts(id),
     FOREIGN KEY (community_id) REFERENCES communities(id)
 );
-CREATE TABLE fact_categories (
+CREATE TABLE IF NOT EXISTS fact_categories (
     fact_id INTEGER,
     category_id INTEGER,
     PRIMARY KEY (fact_id, category_id),

@@ -6,7 +6,8 @@ from src.fun_facts.database.operations import (
     add_fact,
     assign_community,
     assign_category,
-    get_random_fact
+    get_random_fact,
+    get_random_fact_by_category
 )
 
 # 1. Create database tables
@@ -56,3 +57,4 @@ assign_category(fact_id, "Festivals & Celebrations")
 print("Fact successfully associated with its community and category!")
 
 print(get_random_fact("Newar"))
+print(get_random_fact_by_category("Festivals & Celebrations"))
