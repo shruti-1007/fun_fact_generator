@@ -87,3 +87,34 @@ VALUES (?, ?);""",
 (fact_id, category_id))
     con.commit()
     con.close()
+
+
+def get_random_fact(community_name):
+    con = get_connection()
+    cur = con.cursor()
+    if (community_name == "random"):
+        cur.execute("""
+        SELECT fact FROM facts
+        ORDER BY RANDOM()
+        LIMIT 1""")
+    else:
+        cur.execute("""
+            SELECT facts.fact
+            FROM facts
+            JOIN fact_communities
+                ON facts.id = fact_communities.fact_id
+            JOIN communities
+                ON fact_communities.community_id = communities.id
+            WHERE communities.name = ?
+            ORDER BY RANDOM()
+            LIMIT 1
+        """, (community_name,))
+
+    result = cur.fetchone()
+
+    con.close()
+
+    if result is None:
+        return None
+
+    return result[0]
